@@ -6,7 +6,8 @@ const app = express();
 const PORT = process.env.PORT || 4000;
 
 app.use(cors());
-app.use(express.json());
+// Parsear JSON también cuando el Content-Type sea text/plain (algunos proxies/navegadores lo envían así)
+app.use(express.json({ type: ['application/json', 'text/plain'] }));
 
 // Utilidades
 const PERMANENT_DATE = '2099-12-31';

@@ -34,7 +34,9 @@ function App() {
       setProductos(prev => [data, ...prev])
       setNewProducto({ ...emptyProducto })
     } catch (e) {
-      alert('Error añadiendo producto')
+      console.error('Error añadiendo producto', e)
+      const msg = e?.response?.data?.error || e?.message || 'Error desconocido'
+      alert(`Error añadiendo producto: ${msg}`)
     }
   }
 
@@ -179,3 +181,6 @@ function LicensesTable({ producto, onAdd, onUpdate, onDelete }) {
 }
 
 export default App
+
+// Asegurar que los POST envían JSON correctamente (evita problemas de parseo)
+axios.defaults.headers.post['Content-Type'] = 'application/json'
